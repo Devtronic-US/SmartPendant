@@ -61,6 +61,9 @@ W = 60; // Width(encoder & board)
 L = 156+R*2; // Length(full length + two radiuses)
 H = 16;//-(T-1.6); //BZPOS+BT+9;
 
+// LED diameter
+LED_D = 1;
+
 // Encoder tolerance
 ENC_T = 0.4;
 
@@ -69,8 +72,18 @@ BL = 126; // Board Length(from center of encoder to top edge)
 BT = 1.6; // Board thickness
 BZPOS = 4.4; // Bpoard Z position if placed on table display face down
 
-SW = 55.2; // Screen width
-SH = 88.8; // Screen height
+SW = 55.3; // Screen width
+SH = 88.9; // Screen height
+
+// Touchscreen glass(lens) from the drawing, +/-0.1 mm. Used for the window only,
+// layout(ED, button holes, LEDs) depends on SW and SH.
+GLASS_W = 55.18; // Glass width
+GLASS_H = 88.87; // Glass height
+GLASS_T = 0.2; // Clearance on each side of the glass
+GLASS_B = 0.3; // Extra clearance at the bottom(encoder side) of the glass
+
+// Clearance between bottom edge of the board and shelf in the encoder hole
+BOARD_T = 1.2;
 
 //ED = 4.2; // Distance betweeen encoder edge and screen glass
 ED = BL - BW/2 - SH - (BW - SW)/2;
@@ -81,6 +94,7 @@ CP = 102.5; // MicroSD card placement
 
 BOTTOM_H = 4; // Height of bottom piece
 LOCK_H = 1.6; // Lock height
+LOCK_T = 0.2; // Clearance between locks and case wall at the cable side
 
 // DBW = 60; // Display Board Width
 // EDB = 9.4-2.54*2;  // Distance betweeen encoder edge and screen board
@@ -307,8 +321,9 @@ module Top()
     // Encoder hole
     translate([0,0,-1]) cylinder(d=W+ENC_T, h=H);
     // Display
-    translate([-SW/2,ED+W/2,-1]) cube([SW,SH,H]);
-    translate([-SW/2,BL-5,1.4]) cube([SW,5,H]);
+    translate([-GLASS_W/2-GLASS_T,ED+W/2+(SH-GLASS_H)/2-GLASS_T-GLASS_B,-1]) cube([GLASS_W+GLASS_T*2,GLASS_H+GLASS_T*2+GLASS_B,H]);
+    translate([-SW/2,ED+W/2+SH-0.1,2]) cube([SW,1+0.1,H]);
+    translate([-10/2+(-15.8+2.65)/3*2,ED+W/2+SH-0.1,1.4]) cube([10,2+0.1,H]);
     // Down side buttons
     hull()
     {
@@ -358,10 +373,10 @@ module Top()
       }
     }
     // LEDs
-    translate([-15.8,BL-(BW-SW)/2+0.5+1.2,LAYER_H]) cylinder(d=1, h=H+2);
-    translate([2.65,BL-(BW-SW)/2+0.5+1.2,LAYER_H]) cylinder(d=1, h=H+2);
-    translate([10.55,BL-(BW-SW)/2+0.5+1.2,LAYER_H]) cylinder(d=1, h=H+2);
-    translate([18.2,BL-(BW-SW)/2+0.5+1.2,LAYER_H]) cylinder(d=1, h=H+2);
+    translate([-15.8,BL-(BW-SW)/2+0.5+1.2,LAYER_H]) cylinder(d=LED_D, h=H+2);
+    translate([2.65,BL-(BW-SW)/2+0.5+1.2,LAYER_H]) cylinder(d=LED_D, h=H+2);
+    translate([10.55,BL-(BW-SW)/2+0.5+1.2,LAYER_H]) cylinder(d=LED_D, h=H+2);
+    translate([18.2,BL-(BW-SW)/2+0.5+1.2,LAYER_H]) cylinder(d=LED_D, h=H+2);
     // Cable hole
     hull()
     {
@@ -391,7 +406,7 @@ module Top()
       translate([-80/2,-40,-1]) cube([80,40,H+T*2+1]);
     }
     translate([-80/2,23,-1]) cube([80,40,H+T*2+1]);
-    translate([-80/2,0,BZPOS]) cube([80,40,H]);
+    translate([-80/2,-BOARD_T,BZPOS]) cube([80,40+BOARD_T,H]);
   }
   // Cable hole
 //  difference()
@@ -420,7 +435,7 @@ module Bottom()
         union()
         {
           Case(W+R*2, L, BOTTOM_H, R);
-          translate([0,0,LOCK_H]) Case(W+R*2-T*2-0.4, L-T*2-0.2, BOTTOM_H, R-T);
+          translate([0,0,LOCK_H]) Case(W+R*2-T*2-0.4, L-T*2-0.2-LOCK_T, BOTTOM_H, R-T);
         }
         translate([0,0,T])  Case(W+R*2-T*3, L-T*3, BOTTOM_H+T, R-T);
       }
@@ -527,12 +542,12 @@ module Bottom()
   // Top lock
   difference()
   {
-    translate([BW/2-6-13,BL-3.5,0]) cube([6,3.5+(R-T),BOTTOM_H+H-BZPOS-BT]);
+    translate([BW/2-6-13,BL-3.5,0]) cube([6,3.5+(R-T)-LOCK_T,BOTTOM_H+H-BZPOS-BT]);
     translate([BW/2-6-13+6/2,0,BOTTOM_H+(H-BZPOS-BT)/2]) rotate([-90,0,0]) cylinder(d=2.6, h=200);
   }
   difference()
   {
-    translate([-BW/2+13,BL-3.5,0]) cube([6,3.5+(R-T),BOTTOM_H+H-BZPOS-BT]);
+    translate([-BW/2+13,BL-3.5,0]) cube([6,3.5+(R-T)-LOCK_T,BOTTOM_H+H-BZPOS-BT]);
     translate([-BW/2+13+6/2,0,BOTTOM_H+(H-BZPOS-BT)/2]) rotate([-90,0,0]) cylinder(d=2.6, h=200);
   }
   // Center lock

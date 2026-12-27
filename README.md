@@ -1,51 +1,43 @@
 # Devtronic SmartPendant
 
-This project allow to control grblHAL based CNC machine withot PC. It also make work way more convinient.
+A touchscreen pendant with a handwheel for **grblHAL** CNC machines. It lets you jog, probe, run programs from an SD card and generate G-code from scripts without a PC, and makes everyday work at the machine more convenient.
 
-**Store:** https://devtronic.square.site/
+**[Buy assembled (US)](https://devtronic.square.site/)** · **[Firmware](https://github.com/nickshl/SmartPendant)** · **[Latest firmware release](https://github.com/nickshl/SmartPendant/releases/latest)** · **[Support the project](#support)**
+
+This repository holds the **hardware**: PCB files, BOM, schematic and the 3D printed case. The firmware, its features and setup instructions are in [nickshl/SmartPendant](https://github.com/nickshl/SmartPendant). The matching controller board is [Devtronic CNC Controller](https://github.com/Devtronic-US/CNC-Controller).
 
 ![Image](Media/Devtronic_SmartPendant_1.png "Devtronic SmartPendant")
 ![Image](Media/Devtronic_SmartPendant_2.png "Devtronic SmartPendant")
 
 # Case versions
 
-Version that includes "Raft" in the name has solid first layer, all openings have to be open with a knife.
-This gives more uniform surface. For front part print it recommended to turn on tree support for encoder opening.
+Versions with "Raft" in the name have a solid first layer, and all openings have to be opened with a knife.
+This gives a more uniform surface. For the front part, it is recommended to turn on tree support for the encoder opening.
 
-Cable relief should be printed with TPU. After the print, groove have to be opened by cutting and pulling the material.
-Cable relief designed for 4 mm cable. If your cable is different - generate new one, function CableReliefCircular(X) accept cable diameter in mm.
+The cable relief should be printed with TPU. After printing, the groove has to be opened by cutting and pulling the material.
+The cable relief is designed for a 4 mm cable. If your cable is different, generate a new one: the function CableReliefCircular(X) accepts the cable diameter in mm.
 
 # Firmware
 
-Source code for this project can be found there: **https://github.com/nickshl/SmartPendant**
+Source code and ready to load firmware are in **https://github.com/nickshl/SmartPendant**.
 
-Latest firmware placed in Release folder: [SmartPendant.hex](https://github.com/nickshl/SmartPendant/blob/main/Release/SmartPendant.hex)
-
-To load new firmware [STM32CubeProgrammer](https://www.st.com/en/development-tools/stm32cubeprog.html) is used.
-Connect SmartPendant to PC using USB-C cable. Press and hold BOOT0 button, then short press NRST button, couple seconds later BOOT0 button can be released.
-Open STM32CubeProgrammer. In top right corner choose "USB" from drop down list.
-If field "Port" in "USB Configuration" show "No DFU detected" click update button near it.
-Click "Connect" button - STM32CubeProgrammer should establish connection and show current device memory content.
-Click "Open File" in left to corner, select firmware HEX file, then click "Download" button in top left corner.
-When flashing is done, close STM32CubeProgrammer and short press NRST button on the Controller to restart it. 
-
-**Note:** if flashing is successful, but firmware isn't work, check STM32CubeProgrammer log. If it says "sector 0000 does not exist" erasing operation wasn't successful and new firmware "merged"(write operation can only flip bits from 1 to 0) with old one. To fix this issue, press "eraser" button in bottom right corner and click "Ok" button in pop up window. After erasing is finished "Device memory" should show only FFFFFFFF. Flash new firmware after that. 
+The latest firmware HEX and BIN files are attached to the [latest release](https://github.com/nickshl/SmartPendant/releases/latest). Flashing instructions are in the [firmware README](https://github.com/nickshl/SmartPendant#precompiled-firmware).
 
 # PCB files
 
-Files for PCB version 1.5a can be found in PCB folder which contains Gerber, BOM and Pick and Place files, as well as EasyEDA schematic and PCB json files.
+Files for PCB version 1.5a are in the [PCB](PCB) folder: Gerber, BOM and Pick and Place files, as well as EasyEDA schematic and PCB json files.
 
 # Parts
 
-To make this project yourself, you will need this essential parts:
+To make this project yourself, you will need these essential parts:
 
 * [WeAct BlackPill F411 8M HSE:](https://s.click.aliexpress.com/e/_DC6TlGd)
-Note: 25m will work too, but may have problems with entering in bootloader with BOOT button. In this case try to heat up MCU with hair dtyer before trying to enter bootloader mode. If board is programmed, bootload mode can be access by holding MPG button diring power cycle.
+Note: 25M will work too, but may have problems entering the bootloader with the BOOT button. In this case try to heat up the MCU with a hair dryer before trying to enter bootloader mode. If the board is programmed, bootloader mode can be accessed by holding the MPG button during power cycle.
 
-* One of this displays:
+* One of these displays:
   [3.5" Display with touchscreen based on ILI9488 LCD controller and FT6236 touch controller](https://www.aliexpress.us/item/3256804935586911.html) - select option ILI9488 FT6236
-  [3.5" Display with touchscreen based on ILI9488 LCD controller and FT6236 touch controller](https://www.aliexpress.us/item/3256801122874433.html) - select option ILI9488 FT6236 or IPS ILI9488 FT6236(in my opinion regular looks better)
-  [3.5" Display with touchscreen based on ILI9488 LCD controller and FT6236 touch controller](https://www.aliexpress.us/item/3256803764398718.html) - select option ILI9488 FT6236 or IPS ILI9488 FT6236(in my opinion regular looks better)
+  [3.5" Display with touchscreen based on ILI9488 LCD controller and FT6236 touch controller](https://www.aliexpress.us/item/3256801122874433.html) - select option ILI9488 FT6236 or IPS ILI9488 FT6236 (in my opinion regular looks better)
+  [3.5" Display with touchscreen based on ILI9488 LCD controller and FT6236 touch controller](https://www.aliexpress.us/item/3256803764398718.html) - select option ILI9488 FT6236 or IPS ILI9488 FT6236 (in my opinion regular looks better)
 
 * [60 mm 6 pin 100 PPR handwheel](https://s.click.aliexpress.com/e/_DCFuJHr)
 
@@ -57,7 +49,7 @@ Note: 25m will work too, but may have problems with entering in bootloader with 
 
 ![Image](Media/Devtronic_SmartPendant_Case.png "Devtronic SmartPendant Case")
 
-3D_Print folder of this repo contain 3D files(OpenSCAD and STLs) of the case. 
+The [3D_Print](3D_Print) folder of this repo contains the 3D files (OpenSCAD and STLs) of the case.
 
 ## Dimensions
 
@@ -66,26 +58,22 @@ Approx. 6-3/8" x 2-5/8" x 3/4"
 
 # Schematic
 
-Schematic vesion 1.6:
+Schematic version 1.6:
 ![Image](Media/Schematic_Smart_Pendant_v1_6.png "Devtronic SmartPendant Schematic")
 
-Schematic vesion 1.3:
+Schematic version 1.3:
 ![Image](Media/Schematic_Smart_Pendant_v1_3.png "Devtronic SmartPendant Schematic")
 
-Schematic vesion 1.1:
+Schematic version 1.1:
 ![Image](Media/Schematic_Smart_Pendant_v1_1.png "Devtronic SmartPendant Schematic")
-
-# Firmware
-
-Source code and rady to load firmware can be [found there](https://github.com/nickshl/SmartPendant)
 
 # Off the shelf version
 
-It is a possible to assemble pendant from off the helf components with lot of soldering by using this display:
+It is possible to assemble the pendant from off the shelf components, with a lot of soldering, by using this display:
 
 [3.5-inch TFT LCD Module Serial Port SPI Drive ILI9488 with capacitive Touch RGB320 * 480](https://www.aliexpress.us/item/3256804935586911.html)
 
-File SmartPendant_off-the-shelf.scad have code to generate case that was used during prototype stage.
+The file SmartPendant_off-the-shelf.scad has the code to generate the case that was used during the prototype stage.
 
 # Assembly instructions videos
 
@@ -99,8 +87,14 @@ Russian:
 
 # Support
 
-If you really like what I do and want to support my effort, you can do it using this links:
+The SmartPendant firmware is open source, and these hardware files are free for personal use. If you like what I do and want to support my effort, you can do it using these links:
 
-https://github.com/sponsors/nickshl
+* [GitHub Sponsors](https://github.com/sponsors/nickshl)
+* [Buy Me a Coffee](https://www.buymeacoffee.com/nickshl)
+* [PayPal](https://paypal.me/nickshl)
 
-https://paypal.me/nickshl
+# License
+
+The hardware files in this repository are licensed under **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)**, see [LICENSE](LICENSE). You are welcome to build a pendant for yourself, change the design and share your changes under the same license, but not to sell boards or pendants made from these files. The firmware is open source under its own license in [nickshl/SmartPendant](https://github.com/nickshl/SmartPendant).
+
+Want to manufacture the pendant for sale? Contact me through the contact form in the [store](https://devtronic.square.site/). I can also provide a version of the board that doesn't need the BlackPill module.
